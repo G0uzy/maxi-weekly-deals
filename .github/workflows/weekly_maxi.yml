@@ -1,0 +1,49 @@
+name: Circulaire Épicerie Hebdomadaire
+
+on:
+  schedule:
+    # Chaque jeudi à 8h00 EST (13h00 UTC).
+    # Note : durant l'heure d'été (EDT = UTC-4), 13h00 UTC correspond à 9h00 heure de l'Est.
+    - cron: "0 13 * * 4"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Exécuter sans envoyer de courriel (affichage dans les logs)"
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  weekly-grocery-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Installer les dépendances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Exécuter le pipeline de rabais
+        env:
+          POSTAL_CODE: ${{ secrets.POSTAL_CODE }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          MERCHANT: ${{ vars.MERCHANT }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m src.main --dry-run
+          else
+            python -m src.main
+          fi

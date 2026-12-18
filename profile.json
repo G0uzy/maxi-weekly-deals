@@ -1,0 +1,53 @@
+{
+  "store": {
+    "merchant": "Maxi",
+    "postal_code": "",
+    "locale": "fr-ca"
+  },
+  "objective": "Meal prep hebdomadaire riche en protéines et économique",
+  "meal_prep_portions": "5 à 10 portions par recette",
+  "preferences": {
+    "proteines_favorites": [
+      "poitrines de poulet",
+      "cuisses et hauts de cuisse de poulet",
+      "poulet haché",
+      "épaule de porc",
+      "tofu ferme",
+      "œufs",
+      "blancs d'œufs",
+      "yogourt grec",
+      "fromage cottage",
+      "thon"
+    ],
+    "feculents_et_legumes": [
+      "riz jasmin",
+      "pâtes aux lentilles",
+      "poivrons",
+      "oignons",
+      "brocoli",
+      "légumes surgelés",
+      "bananes"
+    ],
+    "exclusions": [
+      "produits ultra-transformés chers",
+      "plats préparés surgelés",
+      "friandises, bonbons, croustilles et boissons gazeuses",
+      "alcool"
+    ]
+  },
+  "prix_cibles": {
+    "poitrine_de_poulet": "≤ 4,99 $/lb (ou ~11,00 $/kg)",
+    "cuisses_hauts_de_cuisse_poulet": "≤ 2,99 $/lb (ou ~6,60 $/kg)",
+    "poulet_hache": "≤ 4,99 $/lb (ou ~5,00 $/454 g)",
+    "epaule_de_porc": "≤ 2,49 $/lb (ou ~5,50 $/kg)",
+    "tofu_ferme": "≤ 2,50 $ / bloc (350-454 g)",
+    "oeufs_douzaine": "≤ 3,50 $ / 12 gros œufs",
+    "blancs_doeufs": "≤ 4,00 $ / 500 g ou ≤ 8,00 $ / 1 kg",
+    "yogourt_grec": "≤ 5,00 $ / 750 g ou ≤ 6,50 $ / 1 kg",
+    "fromage_cottage": "≤ 4,00 $ / 500 g",
+    "thon_en_conserve": "≤ 1,50 $ / boîte (170 g)",
+    "legumes_surgeles": "≤ 3,00 $ / 500-750 g",
+    "bananes": "≤ 0,79 $/lb"
+  },
+  "pc_optimum_member": true
+}

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Environnement et secrets
+.env
+.env.local
+
+# Fichiers temporaires / debug
+*.html
+!templates/*.html
+debug_items.json
+.DS_Store
