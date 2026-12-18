@@ -200,7 +200,7 @@ def send_email(
 ) -> str:
     """Envoie le rapport par courriel via Gmail SMTP (port 465 SSL) avec fallback texte brut."""
     sender = (gmail_address or os.getenv("GMAIL_ADDRESS") or "").strip()
-    app_password = (gmail_app_password or os.getenv("GMAIL_APP_PASSWORD") or "").strip()
+    app_password = "".join((gmail_app_password or os.getenv("GMAIL_APP_PASSWORD") or "").split())
     recipient = (recipient_email or os.getenv("RECIPIENT_EMAIL") or sender).strip()
 
     if not sender or not app_password:
