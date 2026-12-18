@@ -84,14 +84,14 @@ def analyze_deals(
     if not items:
         raise ValueError("Aucun article alimentaire à analyser.")
 
-    resolved_key = api_key or os.getenv("GEMINI_API_KEY")
+    resolved_key = (api_key or os.getenv("GEMINI_API_KEY") or "").strip()
     if not resolved_key:
         raise RuntimeError(
             "Variable d'environnement GEMINI_API_KEY manquante. "
             "Ajoutez votre clé API Google Gemini dans .env ou les secrets GitHub."
         )
 
-    resolved_model = model or os.getenv("GEMINI_MODEL", DEFAULT_MODEL)
+    resolved_model = (model or os.getenv("GEMINI_MODEL") or DEFAULT_MODEL).strip()
     logger.info(
         "Envoi de %d articles à Gemini (%s) pour analyse et génération du meal prep...",
         len(items),

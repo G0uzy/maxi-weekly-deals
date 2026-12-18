@@ -262,10 +262,11 @@ def find_active_flyer(
 ) -> FlyerMetadata:
     """Trouve le circulaire actif le plus pertinent pour le marchand et le code postal."""
     norm_postal = normalize_postal_code(postal_code)
+    masked_postal = f"{norm_postal[:3]}***" if len(norm_postal) >= 3 else "***"
     url = f"{FLIPP_BASE_URL}/flyers"
     params = {"locale": locale, "postal_code": norm_postal}
 
-    logger.info("Recherche du circulaire %s pour le code postal %s...", merchant, norm_postal)
+    logger.info("Recherche du circulaire %s (secteur %s)...", merchant, masked_postal)
     resp = session.get(url, params=params, timeout=DEFAULT_TIMEOUT)
     resp.raise_for_status()
     payload = resp.json()
